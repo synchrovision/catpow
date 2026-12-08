@@ -8360,6 +8360,17 @@
           break;
       }
     }
+    if (settings.variations.length > 0) {
+      const classKey = name.slice(0, 5) === "core/" ? "className" : "classes";
+      settings.variations.forEach((variation) => {
+        if (variation.keyClasses) {
+          variation.isActive = (attributes) => {
+            const classes = attributes[classKey] ? attributes[classKey].split(" ") : [];
+            return variation.keyClasses.every((keyClass) => classes.includes(keyClass));
+          };
+        }
+      });
+    }
     return settings;
   });
   var coreBlocksToAddPanel = /* @__PURE__ */ new Set();
