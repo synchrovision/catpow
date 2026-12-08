@@ -125,6 +125,12 @@ add_action('wp_ajax_nopriv_cpform',[\cp::get_class_name('content','form'),'respo
 /*blocks*/
 if(function_exists('register_block_type')){
 	Catpow\blocks::register_blocks();
+	add_filter('get_block_type_variations',function($variations,$block_type){
+		$name=basename($block_type->name);
+		$f=cp::get_file_path("blocks/{$name}/variations.php");
+		if(empty($f)){return $variations;}
+		return include $f;
+	},20,2);
 }
 
 /*shortcode*/
