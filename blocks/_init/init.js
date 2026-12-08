@@ -6412,7 +6412,7 @@
         name: "hasHeadingType",
         label: __22("\u898B\u51FA\u3057\u30BF\u30A4\u30D7", "catpow"),
         classKey,
-        values: "hasBorderRadius",
+        values: "hasHeadingType",
         sub: [{ preset: "headingType", label: null }],
         ...otherParams
       };

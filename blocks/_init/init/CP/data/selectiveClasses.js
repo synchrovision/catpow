@@ -614,7 +614,7 @@ export const selectiveClassesPresets = {
 			name: "hasHeadingType",
 			label: __("見出しタイプ", "catpow"),
 			classKey,
-			values: "hasBorderRadius",
+			values: "hasHeadingType",
 			sub: [{ preset: "headingType", label: null }],
 			...otherParams,
 		};
