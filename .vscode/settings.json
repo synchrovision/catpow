@@ -24,6 +24,10 @@
 		{
 			"fileMatch": ["ui/**/deps.json", "default/ui/**/deps.json"],
 			"url": "./schema/ui.deps.json"
+		},
+		{
+			"fileMatch": ["agents/*/settings.json", "default/agents/*/settings.json"],
+			"url": "./schema/agent.json"
 		}
 	]
 }
