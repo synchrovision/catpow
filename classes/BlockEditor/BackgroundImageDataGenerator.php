@@ -6,9 +6,23 @@ namespace Catpow\BlockEditor;
  */
 class BackgroundImageDataGenerator{
 	public static function get_css_code(string $type,array $params):string{
-		return implode(",\n",self::get_data($type,$params)['image'] ?? []);
+		$code='';
+		$vars=self::get_css_vars($type,$params);
+		foreach($vars as $key=>$val){
+			$code.=sprintf('%s:$s;',$key,$val);
+		}
+		return $code;
 	}
-
+	public static function get_css_vars(string $type,array $params):array{
+		$vars=[
+			'--cp-background-image-type'=>$type,
+			'--cp-background-image-params'=>empty($params)?'{}':json_encode($params),
+		];
+		foreach(self::get_data($type,$params) as $key=>$val){
+			$vars['--cp-background-image-'.$key]=is_array($val)?implode("\n",$val):$val;
+		}
+		return $vars;
+	}
 	public static function get_data(string $type,array $params):array{
 		if($type==='prepared'){return ['image'=>[]];}
 		if($type==='custom'){return self::get_custom_data($params);}
