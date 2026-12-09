@@ -31,7 +31,20 @@ class Agent {
 
     public function __construct(array $settings) {
         $this->name = $settings['name'] ?? uniqid('cpai-agent-');
-        $this->abilities = array_values(array_filter($settings['abilities'] ?? []));
+        $this->abilities = [];
+        foreach(array_values(array_filter($settings['abilities'] ?? [])) as $ability_name){
+            if(substr($ability_name,-3)==='--*'){
+                foreach(wp_get_abilities([
+                    'namespace'=>'catpow',
+                    'category'=>substr($ability_name,0,-3)
+                ]) as $ability){
+                    $this->abilities[]=$ability->name;
+                }
+            }
+            else{
+                $this->abilities[]=$ability_name;
+            }
+        }
         $this->instruction = $settings['instruction'] ?? null;
         $this->temperature = $settings['temperature'] ?? 0.2;
         $this->history = $settings['history'] ?? null;
