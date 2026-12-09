@@ -90,7 +90,7 @@
 		},
 		"history": {
 			"type": "string",
-			"enum": ["none", "process", "session", "parmanent"]
+			"enum": ["none", "process", "session", "permanent"]
 		},
 		"webSearch": {
 			"type": "boolean",
