@@ -17,4 +17,10 @@
   width: 100%;
   height: auto;
 }
+.wp-block-catpow-instagramfeed.is-size-small .wp-block-catpow-instagramfeed-items-item {
+  flex-basis: 8.75rem;
+}
+.wp-block-catpow-instagramfeed.is-size-large .wp-block-catpow-instagramfeed-items-item {
+  flex-basis: 17.5rem;
+}
 /*# sourceMappingURL=./style.css.map */

@@ -101,4 +101,7 @@
 .wp-block-catpow-sidebar-articlenav__items-item-subitems-item-enditems-item-link.is-active::before {
   opacity: 1;
 }
+.wp-block-catpow-sidebar-articlenav.is-top-level-only .wp-block-catpow-sidebar-articlenav__items-item-subitems {
+  display: none;
+}
 /*# sourceMappingURL=./style.css.map */

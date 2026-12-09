@@ -17,3 +17,12 @@
 		}
 	}
 }
+
+.wp-block-catpow-instagramfeed{
+	&.is-size-small &-items-item{
+		flex-basis:8.75rem;
+	}
+	&.is-size-large &-items-item{
+		flex-basis:17.5rem;
+	}
+}
