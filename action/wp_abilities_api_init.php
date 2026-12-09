@@ -3,7 +3,7 @@ foreach(cp::glob('classes/Ability/*/*.php') as $f){
     $cat=basename(dirname($f));
     $cat_slug=strtolower(preg_replace('/([a-z])([A-Z])/','$1-$2',$cat));
     $name=substr(basename($f),0,-4);
-    $slug=strtolower(preg_replace('/([a-z])([A-Z])/','$1-$2',$name));
+    $slug=strtolower(preg_replace('/([a-z])([A-Z])/','$1-$2',$cat.'--'.$name));
     $class_name=cp::get_class_name('Ability',$cat,$name);
     $result=wp_register_ability('catpow/'.$slug,[
         'label'=>$class_name::$label,
