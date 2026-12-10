@@ -1,10 +1,10 @@
 <?php
 namespace Catpow;
-if(cp::get_file_path('functions/'.$fnc.'/panel_script.js')){
-    cp::enqueu_script('functions/'.$fnc.'/panel_script.js');
-}
 $fnc=this()->data_name;
 this()->clear();
+if(cp::get_file_path('functions/'.$fnc.'/panel_script.js')){
+    cp::enqueue_script('functions/'.$fnc.'/panel_script.js',['wp-element','wp-api-fetch']);
+}
 ?>
 <?php if($f=cp::get_file_url('functions/'.$fnc.'/image.svg')): ?>
 <div class="image">
