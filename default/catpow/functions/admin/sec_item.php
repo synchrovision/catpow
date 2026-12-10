@@ -1,5 +1,8 @@
 <?php
 namespace Catpow;
+if(cp::get_file_path('functions/'.$fnc.'/panel_script.js')){
+    cp::enqueu_script('functions/'.$fnc.'/panel_script.js');
+}
 $fnc=this()->data_name;
 this()->clear();
 ?>
