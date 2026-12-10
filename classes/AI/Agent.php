@@ -15,22 +15,17 @@ class Agent {
     private const MAX_ABILITY_ROUNDS = 10;
 
     private string $name;
-    private array $abilities;
-    private ?string $instruction;
-    private float $temperature;
-    private ?string $history;
-    private string $output;
-    private ?string $mime_type;
-    private bool $web_search;
-    private array $allowed_domains;
-    private ?array $schema;
-    private ?string $data_path;
-    private ?int $max_tokens;
+    private string $instruction;
+    private array $settings;
+    private string $data_path;
 
     private WP_AI_Client_Ability_Function_Resolver $resolver;
 
-    public function __construct(array $settings) {
+    public function __construct(array $settings,array $params=[]) {
         $this->name = $settings['name'] ?? uniqid('cpai-agent-');
+        $this->instruction = $settings['instruction'] ?? null;
+        $this->settings = $settings;
+        $this->data_path = $params['data_path'] ?? null;
         $this->abilities = [];
         foreach(array_values(array_filter($settings['abilities'] ?? [])) as $ability_name){
             if(substr($ability_name,-3)==='--*'){
@@ -45,17 +40,7 @@ class Agent {
                 $this->abilities[]=$ability_name;
             }
         }
-        $this->instruction = $settings['instruction'] ?? null;
-        $this->temperature = $settings['temperature'] ?? 0.2;
-        $this->history = $settings['history'] ?? null;
-        $this->output = $settings['output'] ?? 'text';
-        $this->mime_type = $settings['mimeType'] ?? $settings['mime-type'] ?? null;
-        $this->web_search = $settings['webSearch'] ?? false;
-        $this->allowed_domains = $settings['allowedDomains'] ?? $settings['allowdDomains'] ?? [];
-        $this->schema = $settings['schema'] ?? null;
-        $this->data_path = $settings['data_path'] ?? null;
-        $this->max_tokens = $settings['maxTokens'] ?? $settings['max_tokens'] ?? null;
-        $this->resolver = new WP_AI_Client_Ability_Function_Resolver(...$this->abilities);
+        $this->resolver = new WP_AI_Client_Ability_Function_Resolver(...$this->$settings['abilities']);
     }
 
     public static function get(string $name, array $params = []): self|WP_Error {
@@ -70,8 +55,7 @@ class Agent {
         }
 
         $settings['name'] = $name;
-        $instructions_path = CP::get_file_path("agents/{$name}/AGENTS.md")
-            ?: CP::get_file_path("agents/{$name}/AGETNTS.md");
+        $instructions_path = CP::get_file_path("agents/{$name}/AGENTS.md");
         if ($instructions_path) {
             $instruction = file_get_contents($instructions_path);
             if ($instruction !== false) {
@@ -79,53 +63,78 @@ class Agent {
             }
         }
 
-        return new self(array_merge($settings, $params));
+        return new self($settings, $params);
     }
 
     public function prompt(string $prompt): WP_AI_Client_Prompt_Builder {
-        return $this->build_prompt($prompt)->with_history(...$this->get_history());
+        return $this->get_prompt_builder()->with_text($prompt)->with_history(...$this->get_history());
+    }
+    public function skill(string $skill,array $params = []): GenerativeAiResult|WP_Error {
+        $skill_path=CP::get_file_path("agents/{$this->name}/skills/{$skill}/SKILL.md");
+        if(empty($skill_path)){
+            return new WP_Error('catpow_agent_invalid_skill', "Could not load skill {$skill} from agent {$name}.");
+        }
+        $settings=wp_json_file_decode(
+            CP::get_file_path("agents/{$this->name}/skills/{$skill}/settings.json"),
+            ['associative' => true]
+        );
+        $skill_text=file_get_contents($skill_path);
+        $skill_params=wp_json_file_decode(
+            CP::get_file_path("agents/{$this->name}/skills/{$skill}/params.json"),
+            ['associative' => true]
+        );
+        if(!empty($skill_params)){
+            $skill_text=preg_replace_callback(
+                '/{% (?P<key>\w+} %}/',
+                fn($m)=>$params[$m[1]]??$skill_params['properties'][$m[1]]['default']??'',
+                $skill_text
+            );
+        }
+        return $this->generate($skill_text,$settings);
     }
 
-    private function build_prompt(?string $prompt = null): WP_AI_Client_Prompt_Builder {
-        $builder = wp_ai_client_prompt($prompt)->using_temperature($this->temperature);
+    private function get_prompt_builder(?array $settings = null): WP_AI_Client_Prompt_Builder {
+        $settings=empty($settings)?$this->settings:array_merge($this->$settings,$settings);
+        $builder = wp_ai_client_prompt();
         if (!empty($this->instruction)) {
             $builder->using_system_instruction($this->instruction);
         }
         if (!empty($this->abilities)) {
             $builder->using_abilities(...$this->abilities);
         }
-        if ($this->max_tokens !== null) {
-            $builder->using_max_tokens($this->max_tokens);
+        if($settings['temperature']){
+            $builder->using_temperature($settings['temperature']);
         }
-        if ($this->web_search) {
-            $builder->using_web_search(new WebSearch($this->allowed_domains));
+        if ($settings['maxTokens'] !== null) {
+            $builder->using_max_tokens($settings['maxTokens']);
         }
-
-        switch ($this->output) {
+        if ($settings['webSearch']) {
+            $builder->using_web_search(new WebSearch($settings['allowedDomains']));
+        }
+        switch ($settings['output']) {
             case 'json':
-                $builder->as_json_response($this->schema);
+                $builder->as_json_response($settings['schema']);
                 break;
             case 'image':
-                $builder->as_output_mime_type($this->mime_type ?? 'image/webp');
+                $builder->as_output_mime_type($settings['mimeType'] ?? 'image/webp');
                 break;
             case 'video':
-                $builder->as_output_mime_type($this->mime_type ?? 'video/mp4');
+                $builder->as_output_mime_type($settings['mimeType'] ?? 'video/mp4');
                 break;
             case 'speech':
-                $builder->as_output_mime_type($this->mime_type ?? 'audio/mp3');
+                $builder->as_output_mime_type($settings['mimeType'] ?? 'audio/mp3');
                 break;
         }
-
         return $builder;
     }
 
-    public function generate(string $prompt): GenerativeAiResult|WP_Error {
+    public function generate(string $prompt,?array $settings = null): GenerativeAiResult|WP_Error {
         $history = $this->get_history();
         $turn = [new UserMessage([new MessagePart($prompt)])];
 
         for ($round = 0; ; $round++) {
-            $builder = $this->build_prompt()->with_history(...$history, ...$turn);
-            $result = match ($this->output) {
+            $builder = $this->get_prompt_builder($settings)->with_history(...$history, ...$turn);
+            $result = match ($settings['output']??$this->settings['output']) {
                 'image' => $builder->generate_image_result(),
                 'video' => $builder->generate_video_result(),
                 'speech' => $builder->convert_text_to_speech_result(),
@@ -173,9 +182,9 @@ class Agent {
     /** @return list<Message> */
     public function get_history(): array {
         $id = $this->get_history_id();
-        if ($this->history === 'session') {
+        if ($this->settings['history'] === 'session') {
             $messages = $this->with_session(static fn() => $_SESSION[$id] ?? []);
-        } elseif ($this->history === 'permanent') {
+        } elseif ($this->settings['history'] === 'permanent') {
             $messages = get_option($id, []);
         } else {
             return [];
