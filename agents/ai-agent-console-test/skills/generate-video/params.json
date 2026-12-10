@@ -1,0 +1,5 @@
+{
+	"properties": {
+		"prompt": {"type": "string", "default": "三毛猫が窓辺でゆっくり伸びをする短い動画"}
+	}
+}

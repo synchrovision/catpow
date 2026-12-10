@@ -1,0 +1,5 @@
+{
+	"properties": {
+		"prompt": {"type": "string", "default": "こんにちは。今日は猫と一緒に、窓辺でのんびり過ごします。"}
+	}
+}

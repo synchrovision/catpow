@@ -1,0 +1,6 @@
+{
+	"properties": {
+		"length": { "type": "integer", "minimum": 10, "maximum": 800, "default": 100 },
+		"prompt": { "type": "string", "default": "猫を愛でる" }
+	}
+}

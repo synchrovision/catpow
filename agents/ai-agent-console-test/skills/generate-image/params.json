@@ -1,0 +1,5 @@
+{
+	"properties": {
+		"prompt": {"type": "string", "default": "窓辺で日向ぼっこをする三毛猫のイラスト"}
+	}
+}
