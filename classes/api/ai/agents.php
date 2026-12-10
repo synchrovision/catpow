@@ -8,7 +8,8 @@ use Catpow\AI\Agent;
 class agents extends \Catpow\api{
 	public static 
 		$method=false,
-		$check_nonce=false;
+		$check_nonce=false,
+		$capability='administrator';
 	public static function call($req,$res){
 		$res->set_data(Agent::get_agents());
 	}
