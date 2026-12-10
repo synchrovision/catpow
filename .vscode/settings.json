@@ -26,8 +26,12 @@
 			"url": "./schema/ui.deps.json"
 		},
 		{
-			"fileMatch": ["agents/*/settings.json", "default/agents/*/settings.json"],
+			"fileMatch": ["agents/*/settings.json", "default/agents/*/settings.json", "agents/*/skills/*/settings.json", "default/agents/*/skills/*/settings.json"],
 			"url": "./schema/agent.json"
+		},
+		{
+			"fileMatch": ["agents/*/skills/*/params.json", "default/agents/*/skills/*/params.json"],
+			"url": "./schema/skillParams.json"
 		}
 	]
 }
