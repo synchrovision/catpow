@@ -5,6 +5,9 @@ this()->clear();
 if(cp::get_file_path('functions/'.$fnc.'/panel_script.js')){
     cp::enqueue_script('functions/'.$fnc.'/panel_script.js',['wp-element','wp-api-fetch']);
 }
+if(cp::get_file_path('functions/'.$fnc.'/panel_style.scss')){
+    cp::enqueue_style('functions/'.$fnc.'/panel_style.css');
+}
 ?>
 <?php if($f=cp::get_file_url('functions/'.$fnc.'/image.svg')): ?>
 <div class="image">
