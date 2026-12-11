@@ -11,7 +11,7 @@ foreach(cp::glob('classes/Ability/*/*.php') as $f){
         'category'=>$cat_slug,
         'input_schema'=>$class_name::$input_schema,
         'output_schema'=>$class_name::$output_schema,
-        'execute_callback'=>[$class_name,'exec'],
+        'execute_callback'=>static fn($input=null)=>$class_name::exec($input),
         'permission_callback'=>[$class_name,'permission'],
         'meta'=>$class_name::$meta,
         'annotations'=>$class_name::$annotations
