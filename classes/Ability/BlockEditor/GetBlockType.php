@@ -6,9 +6,16 @@ class GetBlockType extends \Catpow\Ability{
 		$label='ブロックタイプの情報を取得',
 		$description='指定されたブロックタイプの情報を取得します。',
 		$input_schema=[
-			'type'=>'string',
-			'description'=>'情報を取得したいブロックタイプの名前',
-			'required'=>true,
+			'type'=>'object',
+			'properties'=>[
+				'block_name'=>[
+					'type'=>'string',
+					'description'=>'情報を取得したいブロックタイプの登録名（例: catpow/accordion）',
+					'minLength'=>1,
+				],
+			],
+			'required'=>['block_name'],
+			'additionalProperties'=>false,
 		],
 		$output_schema=[
 			'type'=>'object',
@@ -35,16 +42,17 @@ class GetBlockType extends \Catpow\Ability{
 		];
 
 	public static function exec($data){
-		if(!is_string($data) || $data===''){
+		$block_name=$data['block_name']??null;
+		if(!is_string($block_name) || $block_name===''){
 			return new \WP_Error('catpow_invalid_block_type','ブロックタイプの名前を指定してください。',['status'=>400]);
 		}
-		$block_type=\WP_Block_Type_Registry::get_instance()->get_registered($data);
+		$block_type=\WP_Block_Type_Registry::get_instance()->get_registered($block_name);
 		if(!$block_type){
 			return new \WP_Error('catpow_block_type_not_found','指定されたブロックタイプは登録されていません。',['status'=>404]);
 		}
 		return self::get_summary($block_type)+[
 			'supports'=>$block_type->supports ?? [],
-			'attributes'=>(object)\Catpow\blocks::get_generation_attributes($data),
+			'attributes'=>(object)\Catpow\blocks::get_generation_attributes($block_name),
 			'variations'=>$block_type->variations ?? [],
 		];
 	}
