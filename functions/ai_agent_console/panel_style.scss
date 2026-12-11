@@ -1,0 +1,90 @@
+@import "admin-style-config.scss";
+
+.cp-ai-agent-console-panel{
+    @include bnd((o:c));
+    @include bdr((r:8));
+    @include shd((b:4));
+	&__header{
+		&-title{
+            @include bnd((pd:.5em 1em));
+            @include bdr((p:b,s:s,w:1,c:gray));
+            @include txt((a:c,p:18))
+		}
+	}
+	&__inputs{
+        @include bnd((pd:1em));
+        @include flx((w:w,j:s,g:24));
+		&-column{
+            @include bnd((f:0 0 a));
+            @include grd((tc:5em 1fr,a:c,g:8));
+			&-label{
+                @include bnd((as:c));
+			}
+			&-select{
+			}
+			&.is-column-agent{
+
+			}
+			&.is-column-skill{
+			}
+		}
+		&-parameters{
+            @include bnd((f:1 1 f));
+            @include flx((w:w,g:8));
+			&-column{
+                @include grd((tc:5em 1fr,g:8));
+				&-input{
+				}
+				&-span{
+				}
+				&-textarea{
+				}
+                &.is-column-integer,&.is-column-number{
+                    @include bnd((f:0 0 a));
+                }
+                &.is-column-boolean{
+                    @include bnd((f:0 0 a));
+                }
+                &.is-column-prompt,&.is-column-string{
+                    @include bnd((f:1 1 f));
+                }
+			}
+		}
+        &-buttons{
+            @include bnd((f:1 1 f));
+            @include txt((a:c));
+    		&-button{
+                @include bnd((w:200));
+    			&.button{
+    			}
+    			&.button-primary{
+    			}
+    		}
+        }
+	}
+	&__results{
+        @include bnd((pd:16));
+        &-status{
+            @include bnd((pd:8));
+            @include txt((a:c));
+        } 
+        &-error{
+            @include bnd((pd:8));
+            @include txt((a:c));
+        }
+		&-result{
+			&.is-audio{
+                @include bnd((d:b,mg:a));
+			}
+			&.is-image,&.is-video{
+                @include bnd((d:b,w:min(100%,40rem),h:auto,mg:a));
+                @include shd((b:2));
+			}
+			&.is-json,&.is-text{
+                @include bnd((pd:16));
+                @include bdr((r:8));
+                @include shd((b:-2));
+			}
+		}
+	}
+}

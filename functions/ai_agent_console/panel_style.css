@@ -1,0 +1,119 @@
+.cp-ai-agent-console-panel {
+  overflow: clip;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 9px oklch(var(--cp-tones-shd-l) var(--cp-tones-shd-c) var(--cp-tones-shd-h) / var(--cp-tones-shd-a,1));
+}
+.cp-ai-agent-console-panel__header-title {
+  padding: 0.5em 1em;
+  border-bottom-style: solid;
+  border-bottom-width: 0.0625rem;
+  border-bottom-color: gray;
+  text-align: center;
+  font-size: 1.125rem;
+}
+.cp-ai-agent-console-panel__inputs {
+  padding: 1em;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-lines: multiple;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  gap: 1.5rem;
+}
+.cp-ai-agent-console-panel__inputs-column {
+  -webkit-box-flex: 0;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+  display: -webkit-grid;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 5em 1fr;
+  grid-template-columns: 5em 1fr;
+  align-content: center;
+  grid-gap: 0.5rem;
+}
+.cp-ai-agent-console-panel__inputs-column-label {
+  align-self: center;
+}
+.cp-ai-agent-console-panel__inputs-parameters {
+  -webkit-box-flex: 1;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-lines: multiple;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cp-ai-agent-console-panel__inputs-parameters-column {
+  display: -webkit-grid;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 5em 1fr;
+  grid-template-columns: 5em 1fr;
+  grid-gap: 0.5rem;
+}
+.cp-ai-agent-console-panel__inputs-parameters-column.is-column-integer, .cp-ai-agent-console-panel__inputs-parameters-column.is-column-number {
+  -webkit-box-flex: 0;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+.cp-ai-agent-console-panel__inputs-parameters-column.is-column-boolean {
+  -webkit-box-flex: 0;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+.cp-ai-agent-console-panel__inputs-parameters-column.is-column-prompt, .cp-ai-agent-console-panel__inputs-parameters-column.is-column-string {
+  -webkit-box-flex: 1;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 100%;
+}
+.cp-ai-agent-console-panel__inputs-buttons {
+  -webkit-box-flex: 1;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 100%;
+  text-align: center;
+}
+.cp-ai-agent-console-panel__inputs-buttons-button {
+  width: 12.5rem;
+}
+.cp-ai-agent-console-panel__results {
+  padding: 1rem;
+}
+.cp-ai-agent-console-panel__results-status {
+  padding: 0.5rem;
+  text-align: center;
+}
+.cp-ai-agent-console-panel__results-error {
+  padding: 0.5rem;
+  text-align: center;
+}
+.cp-ai-agent-console-panel__results-result.is-audio {
+  display: block;
+  margin: auto;
+}
+.cp-ai-agent-console-panel__results-result.is-image, .cp-ai-agent-console-panel__results-result.is-video {
+  display: block;
+  width: min(100%, 40rem);
+  height: auto;
+  margin: auto;
+  box-shadow: 0 2px 5px oklch(var(--cp-tones-shd-l) var(--cp-tones-shd-c) var(--cp-tones-shd-h) / var(--cp-tones-shd-a,1));
+}
+.cp-ai-agent-console-panel__results-result.is-json, .cp-ai-agent-console-panel__results-result.is-text {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 5px oklch(var(--cp-tones-shd-l) var(--cp-tones-shd-c) var(--cp-tones-shd-h) / var(--cp-tones-shd-a,1)) inset;
+}
+
+/*# sourceMappingURL=./panel_style.css.map */

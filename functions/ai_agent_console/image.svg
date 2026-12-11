@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 600 400">
+  <!-- Generator: Adobe Illustrator 30.8.3, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+      }
+
+      .st1 {
+        fill: #a1c3e6;
+      }
+
+      .st2 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="st0" width="600" height="400"/>
+    </clipPath>
+  </defs>
+  <g class="st2">
+    <path class="st1" d="M452.3,68.6H156.2c-32,0-58,25.9-58,58v141.3c0,32,25.9,58,58,58h296.1c32,0,58-25.9,58-58V126.6c0-32-25.9-58-58-58ZM474,231.7c0,22.1-17.9,40-40,40H174.5c-22.1,0-40-17.9-40-40v-68.9c0-22.1,17.9-40,40-40h259.4c22.1,0,40,17.9,40,40v68.9Z"/>
+    <g>
+      <rect class="st1" x="229.8" y="148.2" width="23.1" height="99.1" rx="5.8" ry="5.8"/>
+      <rect class="st1" x="355.6" y="147.3" width="23.1" height="99.1" rx="5.8" ry="5.8"/>
+    </g>
+    <g>
+      <path class="st1" d="M59.7,154.7h30.2v85.1h-30.2c-7.6,0-13.8-6.2-13.8-13.8v-57.5c0-7.6,6.2-13.8,13.8-13.8Z"/>
+      <path class="st1" d="M532.4,154.7h30.2v85.1h-30.2c-7.6,0-13.8-6.2-13.8-13.8v-57.5c0-7.6,6.2-13.8,13.8-13.8Z" transform="translate(1081.2238 394.5031) rotate(-180)"/>
+    </g>
+  </g>
+</svg>
