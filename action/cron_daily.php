@@ -21,4 +21,6 @@ if($expires=get_option('_cp_post_expire')){
 	}
 }
 
+\Catpow\api\ai\agents::delete_expired_media();
+
 if($cron_file=cp::get_file_path('cron_daily.php',2)){include($cron_file);}
