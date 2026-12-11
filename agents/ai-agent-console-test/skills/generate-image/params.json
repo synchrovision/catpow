@@ -1,5 +1,7 @@
 {
 	"properties": {
-		"prompt": {"type": "string", "default": "窓辺で日向ぼっこをする三毛猫のイラスト"}
+		"width": { "type": "integer", "minimum": 100, "maximum": 3200, "default": 1920 },
+		"height": { "type": "integer", "minimum": 100, "maximum": 3200, "default": 1080 },
+		"prompt": { "type": "string", "default": "窓辺で日向ぼっこをする三毛猫のイラスト" }
 	}
 }
