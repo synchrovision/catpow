@@ -1,5 +1,4 @@
 {
-	"abilities": ["site--*", "block-editor--*"],
-	"history": "session",
-	"temperature": 0.4
+	"abilities": ["site--*"],
+	"history": "session"
 }
