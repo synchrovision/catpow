@@ -14,11 +14,11 @@ use WP_Error;
 class Agent {
     private const MAX_ABILITY_ROUNDS = 10;
 
-    private string $name;
-    private ?string $instruction;
-    private array $settings;
-    private ?string $data_path;
-    private array $abilities;
+    public readonly string $name;
+    public readonly  ?string $instruction;
+    public readonly  array $settings;
+    public readonly  ?string $data_path;
+    public readonly  array $abilities;
 
     private WP_AI_Client_Ability_Function_Resolver $resolver;
 
@@ -27,20 +27,21 @@ class Agent {
         $this->instruction = $settings['instruction'] ?? null;
         $this->settings = $settings;
         $this->data_path = $params['data_path'] ?? null;
-        $this->abilities = [];
+        $abilities = [];
         foreach(array_values(array_filter($settings['abilities'] ?? [])) as $ability_name){
             if(substr($ability_name,-3)==='--*'){
                 foreach(wp_get_abilities([
                     'namespace'=>'catpow',
                     'category'=>substr($ability_name,0,-3)
                 ]) as $ability){
-                    $this->abilities[]=$ability->get_name();
+                    $abilities[]=$ability->get_name();
                 }
             }
             else{
-                $this->abilities[]=$ability_name;
+                $abilities[]=$ability_name;
             }
         }
+        $this->abilities = $abilities;
         $this->resolver = new WP_AI_Client_Ability_Function_Resolver(...$this->abilities);
     }
 
@@ -100,6 +101,9 @@ class Agent {
     public function prompt(string $prompt): WP_AI_Client_Prompt_Builder {
         return $this->get_prompt_builder()->with_text($prompt)->with_history(...$this->get_history());
     }
+    public function get_skill_settings(string $skill): array {
+        return self::read_skill_json($this->name,$skill,'settings',true) ?? [];
+    }
     public function skill(string $skill,array $params = []): GenerativeAiResult|WP_Error {
         $skill_path=CP::get_file_path("agents/{$this->name}/skills/{$skill}/SKILL.md");
         if(empty($skill_path)){
@@ -109,7 +113,7 @@ class Agent {
         if ($skill_text === false) {
             return new WP_Error('catpow_agent_invalid_skill', "Could not read skill {$skill} from agent {$this->name}.");
         }
-        $settings=self::read_skill_json($this->name,$skill,'settings',true);
+        $settings=$this->get_skill_settings($skill);
         $skill_params=self::read_skill_json($this->name,$skill,'params',true);
         $skill_text=trim(preg_replace('/\A---\h*\R.*?^---\h*(?:\R|\z)/ms','',$skill_text));
         if(!empty($skill_params)){
