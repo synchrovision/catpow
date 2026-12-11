@@ -9,11 +9,16 @@ class GetBlockSourceCode extends \Catpow\Ability{
 		$label='ソースコード',
 		$description='指定されたブロックのjsx,scssなどのソースコードを取得します。',
 		$input_schema=[
-			'type'=>'string',
-			'description'=>'ソースコードを取得したいブロック',
-			'items'=>[
-				'type'=>'string'
-			]
+			'type'=>'object',
+			'properties'=>[
+				'block_name'=>[
+					'type'=>'string',
+					'description'=>'ソースコードを取得したいブロックのディレクトリ名（例: accordion）',
+					'pattern'=>'^[a-zA-Z0-9_-]+$',
+				],
+			],
+			'required'=>['block_name'],
+			'additionalProperties'=>false,
 		],
 		$output_schema=[
 			'type'=>'object',
@@ -27,7 +32,11 @@ class GetBlockSourceCode extends \Catpow\Ability{
 			],
 		];
 
-	public static function exec($block_name){
+	public static function exec($data){
+		$block_name=$data['block_name']??null;
+		if(!is_string($block_name) || !preg_match('/\A[a-zA-Z0-9_-]+\z/',$block_name)){
+			return new \WP_Error('catpow_invalid_block_name','ブロックのディレクトリ名を指定してください。',['status'=>400]);
+		}
 		$codes=[];
 		foreach(array_keys(self::$output_schema['properties']) as $fname){
 			if(!emptY($f=CP::get_file_path(sprintf("blocks/%s/%s",$block_name,$fname)))){
